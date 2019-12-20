@@ -33,19 +33,45 @@ In the tournament, there is some probability that the participant with the highe
 Two tournaments are held to choose two parents.
 
 ### Roulette wheel selection
+The roulette wheel selection works by assigning a probability of selection to each individual in the population. This probability depends on the fitness of the individuals and is calculated as follows:
+
+_p<sub>i</sub> = f<sub>i</sub> / Σf<sub>i</sub>_,
+
+where _p<sub>i</sub>_ denotes the probability of an individual _i_ and _f<sub>i</sub>_ denotes its fitness score.
+
+Two parents are selected based on the calculated probabilities.
 
 ### Rank selection
+The roulette wheel selection works by assigning a probability of selection to each individual in the population. Firstly, individuals are sorted by their fitness scores, and each individual is assigned a rank. If there are _n_ individuals, then the best individual gets the rank _n_ and the worst gets the rank 1. Then, based on this ranking, a probability is calculated as follows:
+
+_p<sub>i</sub> = r<sub>i</sub> / [n × (n - 1)]_,
+
+where _p<sub>i</sub>_ denotes the probability of an individual _i_ and _r_ denotes its rank.
+
+Two parents are selected based on the calculated probabilities.
 
 ## Crossover methods
 The goal of a crossover function is to create a new individual (an offspring) based on two parent individuals. There are several crossover methods available in the ga_crossover file. Currently, single-point crossover is used. 
 
-During crossover, there is also a possibility of mutation, specified in the genetic algorithm settings file. This can be disabled by setting the probability to 0. 
+During crossover, there is also a possibility of [mutation](https://github.com/HEP-KBFI/tth-bdt-hyperparameter-optimization/wiki/Genetic-algorithm-%28GA%29/_edit#mutation), specified in the genetic algorithm settings file. This can be disabled by setting the probability to 0. 
 
 ### k-point crossover
+The k-point crossover method works through firstly [encoding](https://github.com/HEP-KBFI/tth-bdt-hyperparameter-optimization/wiki/Genetic-algorithm-%28GA%29/_edit#binary-encoding) all values in a parent to a binary code and then randomly picking _k_ points from the binary code. The bits in between the points are randomly swapped between parents to create an offspring. The default value for _k_ is 1, meaning it is a single-point crossover.
 
 ### Uniform crossover
+The uniform crossover method works through firstly [encoding](https://github.com/HEP-KBFI/tth-bdt-hyperparameter-optimization/wiki/Genetic-algorithm-%28GA%29/_edit#binary-encoding) all values in a parent to a binary code and then creating an offspring by choosing each bit from either parent with equal probability.
 
 ### Group crossover
+The group crossover method works by grouping together values in an individual that are said to be correlated to each other. The offspring is created by choosing each group from either parent with equal probability.
+
+### Mutation
+For all crossover methods, there is a possibility of mutation. 
+
+In case of k-point or uniform crossover, the probability denoted in the settings means the probability for a single bit to mutate. A mutating bit is simply flipped in value.
+
+In case of group crossover, the probability denoted in the settings means the probability for the entire group to mutate. The values belonging to the mutating group are shifted by some percentage. The entire group always mutates together. If the group is positively correlated, then the values are shifted in the same direction. If the group is negatively correlated, then the values are shifted in opposite directions.
+
+The mutation probability value should be chosen according to the crossover method used.
 
 ## Elitism
 Elitism allows to preserve the best performing individuals from the previous generation when creating a new generation. It works by selecting the individuals with the highest fitness scores and adding them automatically to the next generation without having to go through the selection, crossover and mutation processes. 
@@ -60,3 +86,10 @@ Culling allows to remove the worst performing individuals from the current gener
 The usage of culling can be customized through the genetic algorithm settings file, where either the number of individuals or the percentage of population to be removed can be specified. To specify an absolute number of individuals to preserve, an integer value must be given. To specify an percentage of population to preserve, a floating-point value between 0 and 1 must be given. Culling can be disabled by setting the value to be 0. 
 
 The goal of using culling is to add diversity to the population on each iteration. However, using culling slows down the algorithm because for each replaced individual, a new fitness score must be calculated.
+
+## Binary encoding 
+The binary encoding used in k-point and uniform crossover methods work slightly differently for integer and floating-point values. 
+
+For integers, the value is simply converted into a 32-bit binary number in a string format. 
+
+For floats, firstly, the value is multiplied with ten to a chosen power. The value chosen as the power is named accuracy as it denotes how many decimals will be preserved after decoding. The default value is 5. After multiplication, the value is rounded and converted to an integer. Then, the same method as was used for integer values, can be used.
