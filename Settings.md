@@ -78,3 +78,38 @@ The settings for particle swarm optimization can be found under `data/pso_settin
 * "**c2**": 2
 > Social weight of each particle. The bigger, the more it tends to go in the direction of the global best parameters.
 
+# Genetic algorithm settings
+The settings for genetic algorithm can be found under `data/ga_settings.json`. The available settings are:
+
+* "**sample_size**": 3
+> Number of "individuals" being mutated.
+
+***
+
+* "**sub_pops**": 1
+> Number of sub-populations that the individuals are divided into.
+
+***
+
+* "**iterations**": 2
+> Maximum number of iterations the algorithm will perform.
+
+***
+
+* "**threshold**": 0.001
+> Threshold of improvement of the current generation compared to the previous one. If the improvement percentage is equal to or lower than the threshold for at least two consecutive generations, the algorithm will stop iterating.
+
+***
+
+* "**mut_chance**": 0.03
+> The probability of a mutation occurring in a parameter value.
+
+***
+
+* "**elites**": 1
+> The number or percentage of best (elite) individuals to preserve from the previous generations.
+
+***
+
+* "**culling**": 0
+> The number or percentage or worst individuals to remove (cull) from the current generation and replace with random new ones.
