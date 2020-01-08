@@ -15,6 +15,12 @@ Based on the fitness scores of the individuals for the current generation, a new
 
 For the newly generated population, the fitness scores will be calculated again and the process repeats itself. This cycle will continue until one of the stopping criteria is reached.
 
+Currently, two stopping criteria are in use:
+* maximum number of iterations, specified in the settings
+* improvement threshold, also specified in the settings
+
+The improvement threshold criterion is reached when the improvement of the fitness of the current generation compared to the previous one is equal to or lower than the specified threshold for at least two consecutive generations. This criterion could possibly be replaced with a required compactness criterion, which is reached when the difference between the members of the current population is calculated to be smaller than a specified threshold. 
+
 ## Sub-populations
 The number of sub-populations can be specified in the settings file. This number must be an integer. If it is set to 1, then the population is not divided into sub-populations, and evolution takes place in one unified pool of individuals. If it is larger than 1, then all individuals will be randomly divided into the specified number of sub-population. 
 
