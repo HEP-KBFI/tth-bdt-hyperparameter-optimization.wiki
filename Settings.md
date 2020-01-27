@@ -39,8 +39,14 @@ You can set the global settings for run in the file `data/global_settings.json`.
 
 ***
 
-* "**fitness_fn**": "best_test_auc"
+* "**fitness_fn**": "d_roc_1.5"
 > The fitness function used in the optimization. Available options are: 'f1_score_test' , 'g_score_test' , 'test_auc'
+
+* "**trainvar_opt**": 0
+> 0 if no training variable optimization is wanted. Choose 1 to perform training variable optimization. Not available for "mnist" samples.
+
+* "**ml_method**": xgb
+Available options: 'xgb' and 'nn'
 
 # Particle swarm optimization settings
 The settings for particle swarm optimization can be found under `data/pso_settings.json`. The available settings are:
